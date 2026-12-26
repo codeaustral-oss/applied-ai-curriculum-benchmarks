@@ -1,0 +1,345 @@
+{
+  "profile": "data-package",
+  "name": "applied-ai-curriculum-benchmarks",
+  "title": "Applied AI curriculum and workplace benchmarks (2027 edition)",
+  "version": "2026.12.26",
+  "created": "2026-12-26",
+  "homepage": "https://takeaicourse.com/datasets",
+  "licenses": [
+    {
+      "name": "CC-BY-4.0",
+      "path": "https://creativecommons.org/licenses/by/4.0/"
+    }
+  ],
+  "contributors": [
+    {
+      "title": "TakeAICourse Curriculum Editorial Board",
+      "role": "author"
+    },
+    {
+      "title": "CodeAustral LLC",
+      "role": "publisher"
+    }
+  ],
+  "keywords": [
+    "applied-ai",
+    "education",
+    "tuition",
+    "llm-routing",
+    "evaluation"
+  ],
+  "resources": [
+    {
+      "name": "applied-ai-curriculum-2027-csv",
+      "profile": "tabular-data-resource",
+      "path": "data/applied-ai-curriculum-2027.csv",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "bytes": 8008,
+      "hash": "sha256:fb0512e0197b88929f19185759275fb3a7f911727f5df3bcd00c770aa2b68a6e",
+      "schema": {
+        "fields": [
+          {
+            "name": "global_week",
+            "type": "integer",
+            "description": "Program week number"
+          },
+          {
+            "name": "week_label",
+            "type": "string",
+            "description": "Published week identifier"
+          },
+          {
+            "name": "module_code",
+            "type": "string",
+            "description": "Curriculum module identifier"
+          },
+          {
+            "name": "module_month",
+            "type": "integer",
+            "description": "Month in the program"
+          },
+          {
+            "name": "module_title",
+            "type": "string",
+            "description": "Published module title"
+          },
+          {
+            "name": "trimester",
+            "type": "string",
+            "description": "Trimester in Roman numerals"
+          },
+          {
+            "name": "week_in_module",
+            "type": "integer",
+            "description": "Local week number within module"
+          },
+          {
+            "name": "unit_type",
+            "type": "string",
+            "description": "Instructional unit category"
+          },
+          {
+            "name": "week_title",
+            "type": "string",
+            "description": "Published weekly unit title"
+          },
+          {
+            "name": "estimated_hours",
+            "type": "integer",
+            "description": "Estimated workload in hours for this week"
+          },
+          {
+            "name": "video_count",
+            "type": "integer",
+            "description": "Lessons in this week"
+          },
+          {
+            "name": "total_video_duration_seconds",
+            "type": "integer",
+            "description": "Sum of lesson runtimes in seconds for this week"
+          },
+          {
+            "name": "is_public_preview",
+            "type": "boolean",
+            "description": "Week available as a public preview"
+          },
+          {
+            "name": "module_hours",
+            "type": "integer",
+            "description": "Total module hours repeated for each week"
+          },
+          {
+            "name": "module_core_competency",
+            "type": "string",
+            "description": "Skill demonstrated by the module"
+          },
+          {
+            "name": "unlock_gate_title",
+            "type": "string",
+            "description": "Assessment needed to advance"
+          },
+          {
+            "name": "portfolio_artifact_title",
+            "type": "string",
+            "description": "Project added to the portfolio"
+          },
+          {
+            "name": "portfolio_artifact_format",
+            "type": "string",
+            "description": "Expected submission format"
+          },
+          {
+            "name": "min_dwell_days",
+            "type": "integer",
+            "description": "Minimum days in the module"
+          },
+          {
+            "name": "passing_score",
+            "type": "integer",
+            "description": "Minimum module score out of 100"
+          },
+          {
+            "name": "requires_human_review",
+            "type": "boolean",
+            "description": "Human review required for module completion"
+          }
+        ]
+      }
+    },
+    {
+      "name": "applied-ai-curriculum-2027-json",
+      "profile": "data-resource",
+      "path": "data/applied-ai-curriculum-2027.json",
+      "format": "json",
+      "mediatype": "application/json",
+      "encoding": "utf-8",
+      "bytes": 22152,
+      "hash": "sha256:b9db2288b4339be0ce0b027cc5d0ffd1fa45af1ebaf53f0cde10f06d0102a49a"
+    },
+    {
+      "name": "ai-training-tuition-benchmark-2027-csv",
+      "profile": "tabular-data-resource",
+      "path": "data/ai-training-tuition-benchmark-2027.csv",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "bytes": 3257,
+      "hash": "sha256:2ca1acba0a9b00951b6e9f9a8aa42447e106195a478432c84c6933e3cbd50e6c",
+      "schema": {
+        "fields": [
+          {
+            "name": "provider_id",
+            "type": "string",
+            "description": "Stable provider or category identifier"
+          },
+          {
+            "name": "provider_name",
+            "type": "string",
+            "description": "Provider or comparison category label"
+          },
+          {
+            "name": "category",
+            "type": "string",
+            "description": "Type of learning offer"
+          },
+          {
+            "name": "snapshot_date",
+            "type": "date",
+            "description": "Benchmark reference date"
+          },
+          {
+            "name": "billing_model",
+            "type": "string",
+            "description": "Finite, subscription or free arrangement"
+          },
+          {
+            "name": "auto_renews",
+            "type": "boolean",
+            "description": "Automatic billing renewal"
+          },
+          {
+            "name": "price_usd_low",
+            "type": "integer",
+            "description": "Lower USD amount per stated cadence"
+          },
+          {
+            "name": "price_usd_high",
+            "type": "integer",
+            "description": "Upper USD amount per stated cadence"
+          },
+          {
+            "name": "price_display",
+            "type": "string",
+            "description": "Reader-facing price and alternatives"
+          },
+          {
+            "name": "pricing_cadence",
+            "type": "string",
+            "description": "Period covered by numeric prices"
+          },
+          {
+            "name": "typical_duration_weeks",
+            "type": "string",
+            "description": "Week count, range or self-paced designation"
+          },
+          {
+            "name": "estimated_hours",
+            "type": "integer",
+            "description": "Published program workload in hours if available"
+          },
+          {
+            "name": "verification_method",
+            "type": "string",
+            "description": "How learning is assessed"
+          },
+          {
+            "name": "credential_type",
+            "type": "string",
+            "description": "Evidence of completion"
+          },
+          {
+            "name": "us_employer_reimbursement_note",
+            "type": "string",
+            "description": "Question or documentation for employer review"
+          },
+          {
+            "name": "primary_source_url",
+            "type": "string",
+            "description": "Provider or category reference URL"
+          },
+          {
+            "name": "notes",
+            "type": "string",
+            "description": "Access terms, assumptions and caveats"
+          }
+        ]
+      }
+    },
+    {
+      "name": "ai-training-tuition-benchmark-2027-json",
+      "profile": "data-resource",
+      "path": "data/ai-training-tuition-benchmark-2027.json",
+      "format": "json",
+      "mediatype": "application/json",
+      "encoding": "utf-8",
+      "bytes": 6873,
+      "hash": "sha256:0c9c05610717082c8c1c7617ee8b4e2799584259e3164bd2ae0e93c2d93ffcfe"
+    },
+    {
+      "name": "llm-workplace-routing-rubric-2027-csv",
+      "profile": "tabular-data-resource",
+      "path": "data/llm-workplace-routing-rubric-2027.csv",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "bytes": 4571,
+      "hash": "sha256:b20b4eeef982d439796a4ae7a1fa1e0f2462440590444ac88c6938c6e9f8f4c3",
+      "schema": {
+        "fields": [
+          {
+            "name": "task_id",
+            "type": "string",
+            "description": "Stable workplace task identifier"
+          },
+          {
+            "name": "task_name",
+            "type": "string",
+            "description": "Work product or operation"
+          },
+          {
+            "name": "department",
+            "type": "string",
+            "description": "Responsible business function"
+          },
+          {
+            "name": "routing_class",
+            "type": "string",
+            "description": "Recommended execution pattern"
+          },
+          {
+            "name": "recommended_tier",
+            "type": "string",
+            "description": "Minimum suggested tool capability"
+          },
+          {
+            "name": "primary_failure_mode",
+            "type": "string",
+            "description": "Main error to prevent"
+          },
+          {
+            "name": "verification_check",
+            "type": "string",
+            "description": "Test or review before accepting output"
+          },
+          {
+            "name": "human_approval_required",
+            "type": "boolean",
+            "description": "Explicit approval required before action or release"
+          },
+          {
+            "name": "privacy_sensitivity",
+            "type": "string",
+            "description": "Exposure level of input data"
+          },
+          {
+            "name": "module_code",
+            "type": "string",
+            "description": "Related curriculum module identifier"
+          }
+        ]
+      }
+    },
+    {
+      "name": "llm-workplace-routing-rubric-2027-json",
+      "profile": "data-resource",
+      "path": "data/llm-workplace-routing-rubric-2027.json",
+      "format": "json",
+      "mediatype": "application/json",
+      "encoding": "utf-8",
+      "bytes": 9232,
+      "hash": "sha256:87687d718db1fcf6871e125f74b27e7976c61daf3c7607cf0490350a14bf3879"
+    }
+  ]
+}

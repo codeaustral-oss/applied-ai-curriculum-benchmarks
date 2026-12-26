@@ -1,0 +1,12 @@
+cff-version: 1.2.0
+message: "Please cite the dataset version you used."
+type: dataset
+title: "TakeAICourse Applied AI Curriculum & Workplace LLM Routing Benchmarks (2027 Edition)"
+authors:
+  - name: "CodeAustral LLC"
+  - name: "TakeAICourse"
+version: "2026.12.26"
+date-released: "2026-12-26"
+url: "https://takeaicourse.com/"
+repository-code: "https://github.com/codeaustral-oss/applied-ai-curriculum-benchmarks"
+license: CC-BY-4.0
