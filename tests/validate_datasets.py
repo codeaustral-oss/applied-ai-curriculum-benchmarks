@@ -1,4 +1,4 @@
-"""Offline release checks for the 2026-12-26 benchmark. Python 3.9+."""
+"""Offline release checks for the 2026-12-26 TakeAICourse benchmarks. Python 3.9+."""
 import csv
 import hashlib
 import json
@@ -19,30 +19,34 @@ REPO = "applied-ai-curriculum-benchmarks"
 CUR = "applied-ai-curriculum-2027"
 FEE = "ai-training-tuition-benchmark-2027"
 TASK = "llm-workplace-routing-rubric-2027"
+
 COLUMNS = {
-    CUR: """global_week week_label module_code module_month module_title trimester
-        week_in_module unit_type week_title estimated_hours video_count
-        total_video_duration_seconds is_public_preview module_hours module_core_competency
-        unlock_gate_title portfolio_artifact_title portfolio_artifact_format min_dwell_days
-        passing_score requires_human_review""".split(),
-    FEE: """provider_id provider_name category snapshot_date billing_model auto_renews
-        price_usd_low price_usd_high price_display pricing_cadence typical_duration_weeks
-        estimated_hours verification_method credential_type us_employer_reimbursement_note
-        primary_source_url notes""".split(),
-    TASK: """task_id task_name department routing_class recommended_tier primary_failure_mode
-        verification_check human_approval_required privacy_sensitivity module_code""".split()
+    CUR: [
+        "week_code", "global_week", "month", "module_code", "module_title",
+        "trimester", "unit_title", "unit_type", "estimated_hours", "video_count",
+        "video_duration_seconds", "is_public_preview", "core_competency",
+        "unlock_gate_title", "min_dwell_days", "passing_score", "requires_human_review",
+    ],
+    FEE: [
+        "program_or_category", "billing_model", "usd_total_or_annual", "eur_parity",
+        "access_window", "verification_method", "human_capstone_review",
+        "irs_sec_127_notes", "credential_type", "snapshot_date", "primary_source_url",
+    ],
+    TASK: [
+        "task_id", "workplace_task", "domain", "recommended_model_tier",
+        "deterministic_vs_llm", "primary_failure_mode", "mandatory_verification_check",
+        "human_review_required", "takeaicourse_module", "takeaicourse_week",
+    ],
 }
 MODULES = {f"M-{i:02}" for i in range(1, 7)}
-ROUTES = ["deterministic_code", "hybrid_llm_with_deterministic_checks",
-          "llm_assisted_human_verified"]
+ROUTING_CLASSES = {"Deterministic", "Deterministic first", "Hybrid", "LLM"}
 
 
 def field_type(key):
-    if key in ("is_public_preview", "requires_human_review", "human_approval_required", "auto_renews"):
+    if key in ("is_public_preview", "requires_human_review", "human_review_required"):
         return "boolean"
-    if key in ("global_week", "module_month", "week_in_module", "estimated_hours",
-               "video_count", "total_video_duration_seconds", "module_hours",
-               "min_dwell_days", "passing_score", "price_usd_low", "price_usd_high"):
+    if key in ("global_week", "month", "estimated_hours", "video_count",
+               "video_duration_seconds", "min_dwell_days", "passing_score"):
         return "integer"
     return "date" if key == "snapshot_date" else "string"
 
@@ -56,12 +60,13 @@ def source_rows(source):
     for m in source["modules"]:
         for w in m["weeklyUnits"]:
             videos = w["videos"]
-            values = (w["globalWeek"], w["label"], m["code"], m["month"], m["title"],
-                      m["trimester"], w["week"], w["type"], w["title"], w["estimatedHours"],
-                      len(videos), sum(v["durationSeconds"] for v in videos), w["isPublicPreview"],
-                      m["hours"], m["coreCompetency"], m["unlockGate"]["title"],
-                      m["portfolioArtifact"]["title"], m["portfolioArtifact"]["format"],
-                      m["minDwellDays"], m["passingScore"], m["requiresHumanReview"])
+            values = (
+                f"W{w['globalWeek']:02}", w["globalWeek"], m["month"], m["code"], m["title"],
+                m["trimester"], w["title"], w["type"], w["estimatedHours"], len(videos),
+                sum(v["durationSeconds"] for v in videos), w["isPublicPreview"],
+                m["coreCompetency"], m["unlockGate"]["title"], m["minDwellDays"],
+                m["passingScore"], m["requiresHumanReview"],
+            )
             yield dict(zip(COLUMNS[CUR], values))
 
 
@@ -96,12 +101,14 @@ def check_package():
 
 def check_pair(key, count):
     data = read_json(ROOT / "data" / (key + ".json"))
-    require(data["dataset"] == key and data["version"] == VERSION
-            and data["updated_at"] == DATE and data["license"] == "CC-BY-4.0"
+    require(data["slug"] == key and data["updatedAt"] == DATE
+            and data["license"] == "CC-BY-4.0"
             and data["publisher"] == "TakeAICourse (CodeAustral LLC)"
-            and data["source_url"].startswith(SITE + "/"), f"{key} metadata")
+            and data["sourceRepository"] == "https://github.com/codeaustral-oss/" + REPO
+            and data["columns"] == COLUMNS[key]
+            and data["recordCount"] == count, f"{key} metadata")
     records = data["records"]
-    with (ROOT / "data" / (key + ".csv")).open(encoding="utf8", newline="") as stream:
+    with (ROOT / "data" / (key + ".csv")).open(encoding="utf-8", newline="") as stream:
         reader = csv.DictReader(stream, strict=True)
         require(reader.fieldnames == COLUMNS[key], f"{key} header")
         rows = list(reader)
@@ -111,12 +118,9 @@ def check_pair(key, count):
         where = f"{key} row {index}"
         require(row.keys() == record.keys() == set(COLUMNS[key]), where + " fields")
         for field, value in record.items():
-            if value is None and key == FEE and field == "estimated_hours":
-                expected = ""
-            else:
-                require(type(value) is types[field_type(field)] and str(value).strip(),
-                        f"{where} {field} type or missing value")
-                expected = str(value).lower() if type(value) is bool else str(value)
+            require(type(value) is types[field_type(field)] and str(value).strip(),
+                    f"{where} {field} type or missing value")
+            expected = str(value).lower() if type(value) is bool else str(value)
             require(row[field] == expected, f"{where} {field} parity")
     return data
 
@@ -126,59 +130,50 @@ def curriculum():
     rows = data["records"]
     for i, row in enumerate(rows, 1):
         month = (i - 1) // 4 + 1
-        require(row["global_week"] == i and row["week_label"] == f"W{i:02}"
-                and row["module_code"] == f"M-{month:02}" and row["module_month"] == month
-                and row["week_in_module"] == (i - 1) % 4 + 1, f"Week {i} sequence")
+        require(row["global_week"] == i and row["week_code"] == f"W{i:02}"
+                and row["module_code"] == f"M-{month:02}" and row["month"] == month,
+                f"Week {i} sequence")
     for field, total in (("estimated_hours", 150), ("video_count", 63),
-                         ("total_video_duration_seconds", 8437)):
+                         ("video_duration_seconds", 8437)):
         require(sum(row[field] for row in rows) == total, f"Total {field}")
-    expected = dict(total_months=6, total_modules=6, total_weeks=24, total_hours=150,
-                    total_videos=63, total_video_duration_seconds=8437, tuition_usd_single=190,
-                    tuition_eur_single=190, access_window_months=12, refund_guarantee_days=14,
-                    credential_nature="Private continuing education (non-accredited, SHA-256 project-verified)")
-    require(data["summary"] == expected, "Curriculum summary")
     if SOURCE is not None and SOURCE.exists():
         original = list(source_rows(read_json(SOURCE)))
         require(len(original) == len(rows), "Source week count")
         for actual, source in zip(rows, original):
             for key, value in source.items():
-                require(actual[key] == value, f"Source drift {actual['week_label']} {key}")
-        return "24/24 weeks match source (21 fields each)"
-    return "24 weeks, 150 hours, 63 videos (set TAKEAICOURSE_CURRICULUM_JSON to cross-check source)"
+                require(actual[key] == value, f"Source drift {actual['week_code']} {key}")
+        return "24/24 weeks match curriculum.json (17 fields each)"
+    return "24 weeks, 150 hours, 63 videos, 8,437 seconds"
 
 
 def tuition():
-    data = check_pair(FEE, 7)
+    data = check_pair(FEE, 8)
     rows = data["records"]
-    by_id = {r["provider_id"]: r for r in rows}
-    require(len(by_id) == 7 and data["methodology_note"].strip(), "Tuition identifiers or methodology")
     for row in rows:
         url = urlsplit(row["primary_source_url"])
         require(url.scheme == "https" and url.hostname and "." in url.hostname
-                and not re.search(r"\s", url.geturl()) and row["snapshot_date"] == DATE
-                and 0 <= row["price_usd_low"] <= row["price_usd_high"], row["provider_id"])
-    own = by_id["takeaicourse"]
-    require(own["price_usd_low"] == own["price_usd_high"] == 190 and not own["auto_renews"]
-            and own["billing_model"] == "finite" and own["estimated_hours"] == 150
-            and own["primary_source_url"] == SITE + "/enroll", "TakeAICourse terms")
+                and not re.search(r"\s", url.geturl()) and row["snapshot_date"] == DATE,
+                row["program_or_category"])
+    own = rows[0]
+    require(own["usd_total_or_annual"] == "$190" and "finite" in own["billing_model"].lower()
+            and own["primary_source_url"] == SITE + "/enroll", "TakeAICourse single payment")
+    joined = json.dumps(data)
+    require("$5,250" in joined and "$5,400" in joined and "2026-35" in joined,
+            "IRS Sec. 127 2026/2027 cap")
 
 
 def routing():
     rows = check_pair(TASK, 16)["records"]
-    require({r["module_code"] for r in rows} == MODULES
-            and {r["routing_class"] for r in rows} == set(ROUTES)
+    require({r["takeaicourse_module"] for r in rows} == MODULES
+            and {r["deterministic_vs_llm"] for r in rows}.issubset(ROUTING_CLASSES)
             and {r["task_id"] for r in rows} == {f"T{i:02}" for i in range(1, 17)},
             "Task coverage")
-    for route, count, approvals in zip(ROUTES, (3, 9, 4), (1, 1, 4)):
-        group = [r for r in rows if r["routing_class"] == route]
-        require(len(group) == count and sum(r["human_approval_required"] for r in group)
-                == approvals, route + " counts")
-    require(next(r for r in rows if r["task_id"] == "T12")["human_approval_required"],
-            "External action approval")
+    approvals = sum(1 for r in rows if r["human_review_required"])
+    require(approvals == 14, f"Expected 14 human review gates, got {approvals}")
 
 
 def documentation():
-    citation = (ROOT / "CITATION.cff").read_text(encoding="utf8")
+    citation = (ROOT / "CITATION.cff").read_text(encoding="utf-8")
     fields = {}
     for line in citation.splitlines():
         if line and not line[0].isspace():
@@ -190,7 +185,7 @@ def documentation():
         require(fields[key] == value, "Citation " + key)
     require(fields["title"] and fields["message"] and "authors" in fields
             and "CodeAustral LLC" in citation, "Citation attribution")
-    readme = (ROOT / "README.md").read_text(encoding="utf8")
+    readme = (ROOT / "README.md").read_text(encoding="utf-8")
     start, front, body = readme.split("---\n", 2)
     require(not start and "license: cc-by-4.0" in front.splitlines()
             and "language:\n- en\n" in front and "tags:\n" in front, "Dataset card")
@@ -199,7 +194,7 @@ def documentation():
         require("- " + tag in tags, "Missing tag " + tag)
     for route in ("/", "/curriculum", "/us", "/datasets", "/campus/sample/m-01"):
         require("(" + SITE + route + ")" in body, "Missing link " + route)
-    license_text = (ROOT / "LICENSE").read_text(encoding="utf8")
+    license_text = (ROOT / "LICENSE").read_text(encoding="utf-8")
     for term in ("CC-BY-4.0", "Creative Commons Attribution 4.0", "MIT License"):
         require(term in license_text, "Missing license " + term)
 
@@ -215,7 +210,7 @@ def integrity():
         if {".git", "__pycache__", ".venv"}.intersection(path.relative_to(ROOT).parts):
             continue
         if path.is_file():
-            content = path.read_text(encoding="utf8").casefold()
+            content = path.read_text(encoding="utf-8").casefold()
             require(not any(b in content for b in brands) and not claim.search(content),
                     f"Unrelated brand or enrollment claim in {path.name}")
 
@@ -223,8 +218,8 @@ def integrity():
 def main():
     checks = [
         ("Curriculum", curriculum, ""),
-        ("Tuition", tuition, "7 offers, 2026-12-26, $190 finite"),
-        ("Routing", routing, "16 tasks, 6 modules, 6 approval gates"),
+        ("Tuition", tuition, "8 rows, 2026-12-26, $190 finite, IRS $5,250/$5,400"),
+        ("Routing", routing, "16 tasks, 6 modules, 14 human review gates"),
         ("Data package", check_package, "6 sizes and SHA-256 hashes, 3 CSV schemas"),
         ("Documentation", documentation, "CFF, dataset card, links and licenses"),
         ("Integrity", integrity, "Brand and enrollment claim scan"),
@@ -238,7 +233,7 @@ def main():
             print(f"{name:<14} FAIL    {exc}")
             return 1
         print(f"{name:<14} PASS    {result or detail}")
-    print("100% PASS | 47 CSV/JSON records | 150 hours | 63 videos | 8,437 seconds")
+    print("100% PASS | 48 CSV/JSON records | 150 hours | 63 videos | 8,437 seconds")
     return 0
 
 

@@ -36,29 +36,29 @@
       "format": "csv",
       "mediatype": "text/csv",
       "encoding": "utf-8",
-      "bytes": 8008,
-      "hash": "sha256:fb0512e0197b88929f19185759275fb3a7f911727f5df3bcd00c770aa2b68a6e",
+      "bytes": 6393,
+      "hash": "sha256:e1a999f984f3890bab256bcb5083c968274d40289df511636db0738dfa0cf206",
       "schema": {
         "fields": [
           {
-            "name": "global_week",
-            "type": "integer",
-            "description": "Program week number"
+            "name": "week_code",
+            "type": "string",
+            "description": "Published week identifier (W01-W24)"
           },
           {
-            "name": "week_label",
-            "type": "string",
-            "description": "Published week identifier"
+            "name": "global_week",
+            "type": "integer",
+            "description": "Program week number (1-24)"
+          },
+          {
+            "name": "month",
+            "type": "integer",
+            "description": "Month in the program (1-6)"
           },
           {
             "name": "module_code",
             "type": "string",
-            "description": "Curriculum module identifier"
-          },
-          {
-            "name": "module_month",
-            "type": "integer",
-            "description": "Month in the program"
+            "description": "Curriculum module identifier (M-01 to M-06)"
           },
           {
             "name": "module_title",
@@ -71,19 +71,14 @@
             "description": "Trimester in Roman numerals"
           },
           {
-            "name": "week_in_module",
-            "type": "integer",
-            "description": "Local week number within module"
+            "name": "unit_title",
+            "type": "string",
+            "description": "Published weekly unit title"
           },
           {
             "name": "unit_type",
             "type": "string",
             "description": "Instructional unit category"
-          },
-          {
-            "name": "week_title",
-            "type": "string",
-            "description": "Published weekly unit title"
           },
           {
             "name": "estimated_hours",
@@ -93,57 +88,42 @@
           {
             "name": "video_count",
             "type": "integer",
-            "description": "Lessons in this week"
+            "description": "Captioned English video lessons in this week"
           },
           {
-            "name": "total_video_duration_seconds",
+            "name": "video_duration_seconds",
             "type": "integer",
-            "description": "Sum of lesson runtimes in seconds for this week"
+            "description": "Sum of lesson video runtimes in seconds for this week"
           },
           {
             "name": "is_public_preview",
             "type": "boolean",
-            "description": "Week available as a public preview"
+            "description": "Whether the week is open as a public no-signup preview"
           },
           {
-            "name": "module_hours",
-            "type": "integer",
-            "description": "Total module hours repeated for each week"
-          },
-          {
-            "name": "module_core_competency",
+            "name": "core_competency",
             "type": "string",
-            "description": "Skill demonstrated by the module"
+            "description": "Core skill demonstrated by the module"
           },
           {
             "name": "unlock_gate_title",
             "type": "string",
-            "description": "Assessment needed to advance"
-          },
-          {
-            "name": "portfolio_artifact_title",
-            "type": "string",
-            "description": "Project added to the portfolio"
-          },
-          {
-            "name": "portfolio_artifact_format",
-            "type": "string",
-            "description": "Expected submission format"
+            "description": "Monthly unlock project required to advance"
           },
           {
             "name": "min_dwell_days",
             "type": "integer",
-            "description": "Minimum days in the module"
+            "description": "Minimum dwell days required in the enclosing module"
           },
           {
             "name": "passing_score",
             "type": "integer",
-            "description": "Minimum module score out of 100"
+            "description": "Minimum overall rubric score out of 100"
           },
           {
             "name": "requires_human_review",
             "type": "boolean",
-            "description": "Human review required for module completion"
+            "description": "Whether mandatory human review is required for module completion"
           }
         ]
       }
@@ -155,8 +135,8 @@
       "format": "json",
       "mediatype": "application/json",
       "encoding": "utf-8",
-      "bytes": 22152,
-      "hash": "sha256:b9db2288b4339be0ce0b027cc5d0ffd1fa45af1ebaf53f0cde10f06d0102a49a"
+      "bytes": 17559,
+      "hash": "sha256:805547dd573b953f053cb2a42e48a9a88fc47ea265dd2223dac7eb84f67c56e1"
     },
     {
       "name": "ai-training-tuition-benchmark-2027-csv",
@@ -165,94 +145,64 @@
       "format": "csv",
       "mediatype": "text/csv",
       "encoding": "utf-8",
-      "bytes": 3257,
-      "hash": "sha256:2ca1acba0a9b00951b6e9f9a8aa42447e106195a478432c84c6933e3cbd50e6c",
+      "bytes": 3178,
+      "hash": "sha256:fc89b3e9c52be2ecb8478c3e2f39d0b1bb0675a025c0ba4a6cf36ad988686cce",
       "schema": {
         "fields": [
           {
-            "name": "provider_id",
+            "name": "program_or_category",
             "type": "string",
-            "description": "Stable provider or category identifier"
-          },
-          {
-            "name": "provider_name",
-            "type": "string",
-            "description": "Provider or comparison category label"
-          },
-          {
-            "name": "category",
-            "type": "string",
-            "description": "Type of learning offer"
-          },
-          {
-            "name": "snapshot_date",
-            "type": "date",
-            "description": "Benchmark reference date"
+            "description": "Training program or market category name"
           },
           {
             "name": "billing_model",
             "type": "string",
-            "description": "Finite, subscription or free arrangement"
+            "description": "Payment structure and renewal behavior"
           },
           {
-            "name": "auto_renews",
-            "type": "boolean",
-            "description": "Automatic billing renewal"
-          },
-          {
-            "name": "price_usd_low",
-            "type": "integer",
-            "description": "Lower USD amount per stated cadence"
-          },
-          {
-            "name": "price_usd_high",
-            "type": "integer",
-            "description": "Upper USD amount per stated cadence"
-          },
-          {
-            "name": "price_display",
+            "name": "usd_total_or_annual",
             "type": "string",
-            "description": "Reader-facing price and alternatives"
+            "description": "Published or illustrative USD cost"
           },
           {
-            "name": "pricing_cadence",
+            "name": "eur_parity",
             "type": "string",
-            "description": "Period covered by numeric prices"
+            "description": "EUR pricing or regional FX note"
           },
           {
-            "name": "typical_duration_weeks",
+            "name": "access_window",
             "type": "string",
-            "description": "Week count, range or self-paced designation"
-          },
-          {
-            "name": "estimated_hours",
-            "type": "integer",
-            "description": "Published program workload in hours if available"
+            "description": "Duration of curriculum access"
           },
           {
             "name": "verification_method",
             "type": "string",
-            "description": "How learning is assessed"
+            "description": "How learner outputs are assessed"
+          },
+          {
+            "name": "human_capstone_review",
+            "type": "string",
+            "description": "Whether human review is part of the final evaluation"
+          },
+          {
+            "name": "irs_sec_127_notes",
+            "type": "string",
+            "description": "US employer L&D / IRS Section 127 context (2026 $5,250; 2027 $5,400 per Rev. Proc. 2026-35)"
           },
           {
             "name": "credential_type",
             "type": "string",
-            "description": "Evidence of completion"
+            "description": "Type and accreditation status of completion credential"
           },
           {
-            "name": "us_employer_reimbursement_note",
-            "type": "string",
-            "description": "Question or documentation for employer review"
+            "name": "snapshot_date",
+            "type": "date",
+            "description": "Benchmark verification snapshot date (YYYY-MM-DD)"
           },
           {
             "name": "primary_source_url",
             "type": "string",
-            "description": "Provider or category reference URL"
-          },
-          {
-            "name": "notes",
-            "type": "string",
-            "description": "Access terms, assumptions and caveats"
+            "description": "Primary provider or authoritative reference URL"
           }
         ]
       }
@@ -264,8 +214,8 @@
       "format": "json",
       "mediatype": "application/json",
       "encoding": "utf-8",
-      "bytes": 6873,
-      "hash": "sha256:0c9c05610717082c8c1c7617ee8b4e2799584259e3164bd2ae0e93c2d93ffcfe"
+      "bytes": 6827,
+      "hash": "sha256:4235499bba25730e8b9de68f3951cbb81cec5264aa38d0760cd0f9a4f412fbee"
     },
     {
       "name": "llm-workplace-routing-rubric-2027-csv",
@@ -274,59 +224,59 @@
       "format": "csv",
       "mediatype": "text/csv",
       "encoding": "utf-8",
-      "bytes": 4571,
-      "hash": "sha256:b20b4eeef982d439796a4ae7a1fa1e0f2462440590444ac88c6938c6e9f8f4c3",
+      "bytes": 4622,
+      "hash": "sha256:3d823ab5daafe00fb2e02c3867f51e58e58c8c1bb2ea57172fc1167bb9f97994",
       "schema": {
         "fields": [
           {
             "name": "task_id",
             "type": "string",
-            "description": "Stable workplace task identifier"
+            "description": "Stable workplace task identifier (T01-T16)"
           },
           {
-            "name": "task_name",
+            "name": "workplace_task",
             "type": "string",
-            "description": "Work product or operation"
+            "description": "Concrete workplace task description"
           },
           {
-            "name": "department",
+            "name": "domain",
             "type": "string",
-            "description": "Responsible business function"
+            "description": "Workplace domain or department"
           },
           {
-            "name": "routing_class",
+            "name": "recommended_model_tier",
             "type": "string",
-            "description": "Recommended execution pattern"
+            "description": "Recommended tool, workflow, or model tier"
           },
           {
-            "name": "recommended_tier",
+            "name": "deterministic_vs_llm",
             "type": "string",
-            "description": "Minimum suggested tool capability"
+            "description": "Deterministic, hybrid, or LLM execution pattern"
           },
           {
             "name": "primary_failure_mode",
             "type": "string",
-            "description": "Main error to prevent"
+            "description": "Primary failure mode to test and prevent"
           },
           {
-            "name": "verification_check",
+            "name": "mandatory_verification_check",
             "type": "string",
-            "description": "Test or review before accepting output"
+            "description": "Required verification check before trusting output"
           },
           {
-            "name": "human_approval_required",
+            "name": "human_review_required",
             "type": "boolean",
-            "description": "Explicit approval required before action or release"
+            "description": "Whether explicit human sign-off is required before release"
           },
           {
-            "name": "privacy_sensitivity",
+            "name": "takeaicourse_module",
             "type": "string",
-            "description": "Exposure level of input data"
+            "description": "Related TakeAICourse module code"
           },
           {
-            "name": "module_code",
+            "name": "takeaicourse_week",
             "type": "string",
-            "description": "Related curriculum module identifier"
+            "description": "Related TakeAICourse week code"
           }
         ]
       }
@@ -338,8 +288,8 @@
       "format": "json",
       "mediatype": "application/json",
       "encoding": "utf-8",
-      "bytes": 9232,
-      "hash": "sha256:87687d718db1fcf6871e125f74b27e7976c61daf3c7607cf0490350a14bf3879"
+      "bytes": 10440,
+      "hash": "sha256:176e0b386cd3dc090e4ce63788433ddb36fcd6a275ba27464422b379496e975e"
     }
   ]
 }
