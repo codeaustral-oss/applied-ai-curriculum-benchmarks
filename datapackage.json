@@ -299,8 +299,8 @@
       "format": "csv",
       "mediatype": "text/csv",
       "encoding": "utf-8",
-      "bytes": 4380,
-      "hash": "sha256:21df50f7cb5ac7761a4635282e286d283c806ce159fce9238bd3d3ea55d1efd6",
+      "bytes": 4361,
+      "hash": "sha256:1100502eede5950fa2ba502611219580f2e2e087cee0120a998181f9a56a7b68",
       "schema": {
         "fields": [
           {
@@ -353,8 +353,8 @@
       "format": "json",
       "mediatype": "application/json",
       "encoding": "utf-8",
-      "bytes": 8325,
-      "hash": "sha256:81f100afc450dff2a1897260d47f7ca63339ece77179247d1b1e71cdcff45fcd"
+      "bytes": 8306,
+      "hash": "sha256:4ad351fabbffed622d3f22ca9930de41ca0a61e0f2be80d51dd0e12a1a92e6a6"
     },
     {
       "name": "ai-course-competitor-pricing-2027-csv",
