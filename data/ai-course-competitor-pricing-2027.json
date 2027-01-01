@@ -1,0 +1,144 @@
+{
+  "slug": "ai-course-competitor-pricing-2027",
+  "name": "AI Course Competitor Pricing & Billing Matrix 2027",
+  "description": "Side-by-side 12-month cost, billing structure (finite vs auto-renewing subscription), guided hours, human capstone review and credential verification across 12 AI learning paths.",
+  "methodologyNote": "Public list-price snapshot compiled December 28, 2026. Regional taxes, FX rates and temporary promotions vary by provider. Confirm live terms directly on each provider's enrollment page.",
+  "license": "CC-BY-4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "publisher": "TakeAICourse (CodeAustral LLC)",
+  "updatedAt": "2026-12-26",
+  "sourceRepository": "https://github.com/codeaustral-oss/applied-ai-curriculum-benchmarks",
+  "recordCount": 12,
+  "columns": [
+    "provider",
+    "billing_model",
+    "year_one_usd",
+    "auto_renews",
+    "guided_hours",
+    "human_capstone_review",
+    "verification_type",
+    "best_fit_for"
+  ],
+  "records": [
+    {
+      "provider": "TakeAICourse (Single Payment)",
+      "billing_model": "One-time payment (USD/EUR numeric parity)",
+      "year_one_usd": "$190",
+      "auto_renews": false,
+      "guided_hours": "150 hours (24 weeks)",
+      "human_capstone_review": true,
+      "verification_type": "Layer 1 checks + rubric + human M-06 + SHA-256",
+      "best_fit_for": "Professionals wanting one complete 6-month applied AI portfolio"
+    },
+    {
+      "provider": "TakeAICourse (Finite Installments)",
+      "billing_model": "3x$69 / 6x$39 / 12x$22 Stripe Schedule (auto-stops)",
+      "year_one_usd": "$207–$264 total",
+      "auto_renews": false,
+      "guided_hours": "150 hours (24 weeks)",
+      "human_capstone_review": true,
+      "verification_type": "Layer 1 checks + rubric + human M-06 + SHA-256",
+      "best_fit_for": "Monthly budget learners avoiding perpetual subscriptions"
+    },
+    {
+      "provider": "DeepLearning.AI Pro",
+      "billing_model": "Subscription ($30/mo or $300/yr)",
+      "year_one_usd": "$300/yr",
+      "auto_renews": true,
+      "guided_hours": "Short-course library (1–4h each)",
+      "human_capstone_review": false,
+      "verification_type": "Auto-graded notebooks & platform certificates",
+      "best_fit_for": "Developers sampling short framework tutorials"
+    },
+    {
+      "provider": "Coursera Plus Annual",
+      "billing_model": "Annual subscription ($59/mo or $399/yr)",
+      "year_one_usd": "$399/yr",
+      "auto_renews": true,
+      "guided_hours": "Catalog library (varies by course)",
+      "human_capstone_review": false,
+      "verification_type": "Auto-graded quizzes & peer review",
+      "best_fit_for": "Broad multi-subject academic browsing"
+    },
+    {
+      "provider": "Google AI Essentials (via Coursera)",
+      "billing_model": "Monthly subscription (~$49/mo)",
+      "year_one_usd": "$49 (1 month typical)",
+      "auto_renews": true,
+      "guided_hours": "5–10 hours",
+      "human_capstone_review": false,
+      "verification_type": "Multiple-choice quizzes",
+      "best_fit_for": "Weekend non-technical introduction to basic prompting"
+    },
+    {
+      "provider": "Codecademy Pro",
+      "billing_model": "Annual subscription (~$240/yr)",
+      "year_one_usd": "$240/yr",
+      "auto_renews": true,
+      "guided_hours": "Interactive coding tracks",
+      "human_capstone_review": false,
+      "verification_type": "In-browser syntax & unit checks",
+      "best_fit_for": "Beginners practicing Python syntax in browser"
+    },
+    {
+      "provider": "Brilliant.org Annual",
+      "billing_model": "Annual subscription (~$240/yr)",
+      "year_one_usd": "$240/yr",
+      "auto_renews": true,
+      "guided_hours": "Bite-sized interactive puzzles",
+      "human_capstone_review": false,
+      "verification_type": "Interactive concept checks",
+      "best_fit_for": "Visual math and conceptual intuition drills"
+    },
+    {
+      "provider": "Section AI Academy",
+      "billing_model": "Annual subscription ($492–$984/yr; Teams $750/seat)",
+      "year_one_usd": "$492–$984/yr",
+      "auto_renews": true,
+      "guided_hours": "Sprints & workshops",
+      "human_capstone_review": false,
+      "verification_type": "Proficiency assessments & certificates",
+      "best_fit_for": "Corporate L&D teams with larger training budgets"
+    },
+    {
+      "provider": "Reforge Annual Membership",
+      "billing_model": "Annual subscription ($1,995/yr; Teams $9,995/10 seats)",
+      "year_one_usd": "$1,995/yr",
+      "auto_renews": true,
+      "guided_hours": "PM/growth artifact library + live tracks",
+      "human_capstone_review": false,
+      "verification_type": "Completion records",
+      "best_fit_for": "Senior product/growth leaders at funded tech firms"
+    },
+    {
+      "provider": "Maven Live AI Cohorts",
+      "billing_model": "One-time cohort tuition (2–8 weeks)",
+      "year_one_usd": "$500–$4,200",
+      "auto_renews": false,
+      "guided_hours": "10–40 hours live",
+      "human_capstone_review": true,
+      "verification_type": "Instructor feedback (varies by cohort)",
+      "best_fit_for": "Learners with $2k+ budgets wanting live peer networking"
+    },
+    {
+      "provider": "OpenAI & Claude Vendor Academies",
+      "billing_model": "Free vendor training",
+      "year_one_usd": "$0",
+      "auto_renews": false,
+      "guided_hours": "2–15 hours per vendor track",
+      "human_capstone_review": false,
+      "verification_type": "Self-paced completion (siloed per vendor)",
+      "best_fit_for": "Learning one vendor's specific product UI for free"
+    },
+    {
+      "provider": "Udemy AI Marketplace / Personal Plan",
+      "billing_model": "Per-course ($11–$20 sale) or ~$13–$20/mo subscription",
+      "year_one_usd": "$15–$240/yr",
+      "auto_renews": true,
+      "guided_hours": "Unstandardized (5–50h video dumps)",
+      "human_capstone_review": false,
+      "verification_type": "Watch-time completion PDF (no grading)",
+      "best_fit_for": "Self-directed buyers picking a single narrow video course"
+    }
+  ]
+}

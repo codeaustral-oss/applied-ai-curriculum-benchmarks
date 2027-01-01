@@ -1,0 +1,184 @@
+{
+  "slug": "global-ai-adoption-vs-early-timeline-2027",
+  "name": "Global AI Adoption & Historical Tech Timeline 2027",
+  "description": "Primary-source 2025–2026 global and US AI adoption benchmarks alongside historical 50%-adoption curves (electricity, PC, web, smartphones, cloud) and career-longevity data.",
+  "methodologyNote": "Every row cites a named primary publisher and exact denominator. Global population, global working-age (15–64), US adult and enterprise pilot denominators are kept strictly separate and must not be conflated.",
+  "license": "CC-BY-4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "publisher": "TakeAICourse (CodeAustral LLC)",
+  "updatedAt": "2026-12-26",
+  "sourceRepository": "https://github.com/codeaustral-oss/applied-ai-curriculum-benchmarks",
+  "recordCount": 16,
+  "columns": [
+    "metric_id",
+    "category",
+    "metric",
+    "value",
+    "denominator",
+    "reference_period",
+    "publisher",
+    "source_url"
+  ],
+  "records": [
+    {
+      "metric_id": "A01",
+      "category": "Global connectivity",
+      "metric": "People using the Internet worldwide",
+      "value": "6.3 billion (76%)",
+      "denominator": "Global population (~8.3B)",
+      "reference_period": "2026",
+      "publisher": "ITU Facts and Figures 2026",
+      "source_url": "https://www.itu.int/itu-d/reports/statistics/facts-figures-2026/"
+    },
+    {
+      "metric_id": "A02",
+      "category": "Global AI diffusion",
+      "metric": "Working-age adults using generative AI",
+      "value": "18.8% (Global North 28.8% / South 16.2%)",
+      "denominator": "Global working-age population (15–64)",
+      "reference_period": "Q2 2026",
+      "publisher": "Microsoft AI Economy Institute (2026)",
+      "source_url": "https://www.microsoft.com/en-us/corporate-responsibility/topics/ai-economy-institute/reports/global-ai-adoption-2025/"
+    },
+    {
+      "metric_id": "A03",
+      "category": "US adult AI adoption",
+      "metric": "US adults who have ever used an AI chatbot",
+      "value": "49% any chatbot / 44% ChatGPT",
+      "denominator": "US adults",
+      "reference_period": "Jun 2026",
+      "publisher": "Pew Research Center (2026)",
+      "source_url": "https://www.pewresearch.org/short-reads/2025/06/25/34-of-us-adults-have-used-chatgpt-about-double-the-share-in-2023/"
+    },
+    {
+      "metric_id": "A04",
+      "category": "Consumer vs work usage",
+      "metric": "Share of consumer ChatGPT messages that are non-work",
+      "value": ">70% non-work (<30% work)",
+      "denominator": "Consumer ChatGPT conversations",
+      "reference_period": "Sep 2025",
+      "publisher": "OpenAI + Harvard NBER Working Paper 34255",
+      "source_url": "https://www.nber.org/papers/w34255"
+    },
+    {
+      "metric_id": "A05",
+      "category": "Enterprise production gap",
+      "metric": "Custom enterprise GenAI pilots showing zero measurable P&L impact",
+      "value": "95% (~5% reach measurable P&L impact)",
+      "denominator": "Integrated custom enterprise GenAI pilots",
+      "reference_period": "Jul 2025",
+      "publisher": "MIT Project NANDA (State of AI in Business 2025)",
+      "source_url": "https://mlq.ai/media/quarterly_decks/v0.1_State_of_AI_in_Business_2025_Report.pdf"
+    },
+    {
+      "metric_id": "A06",
+      "category": "Enterprise agent scaling",
+      "metric": "Organizations using AI in >=1 function vs scaling agents",
+      "value": "88% any AI / 40% large firms ($1B+) vs 22% smaller firms scaling agents",
+      "denominator": "Global surveyed organizations",
+      "reference_period": "2026",
+      "publisher": "McKinsey State of AI 2026",
+      "source_url": "https://www.mckinsey.com/capabilities/quantumblack/our-insights/the-state-of-ai"
+    },
+    {
+      "metric_id": "A07",
+      "category": "Agentic project risk",
+      "metric": "Agentic AI projects forecast to be canceled by end of 2027",
+      "value": ">40% canceled (cost, unclear value, weak risk controls)",
+      "denominator": "Enterprise agentic AI initiatives",
+      "reference_period": "Jun 2025",
+      "publisher": "Gartner Newsroom (Jun 25, 2025)",
+      "source_url": "https://www.gartner.com/en/newsroom/press-releases/2025-06-25-gartner-predicts-over-40-percent-of-agentic-ai-projects-will-be-canceled-by-end-of-2027"
+    },
+    {
+      "metric_id": "A08",
+      "category": "Global developer base",
+      "metric": "Total developers on GitHub",
+      "value": "225M+ developers (~2.7% of world population)",
+      "denominator": "Global population (~8.3B)",
+      "reference_period": "2026",
+      "publisher": "GitHub Octoverse 2026",
+      "source_url": "https://github.blog/news-insights/octoverse/octoverse-a-new-developer-joins-github-every-second-as-ai-leads-typescript-to-1/"
+    },
+    {
+      "metric_id": "H01",
+      "category": "Historical curve to 50%",
+      "metric": "US household electricity adoption (1882 grid to >50%)",
+      "value": "~43 years (52% in 1925)",
+      "denominator": "US households",
+      "reference_period": "1882–1925",
+      "publisher": "US Historical Statistics / Paul David (1990)",
+      "source_url": "https://www.aeaweb.org/articles?id=10.1257/aer.80.2.355"
+    },
+    {
+      "metric_id": "H02",
+      "category": "Historical curve to 50%",
+      "metric": "US household personal computer adoption (1981 IBM PC to >50%)",
+      "value": "~19 years (8.2% in 1984 to 51.0% in 2000)",
+      "denominator": "US households",
+      "reference_period": "1981–2000",
+      "publisher": "US Census Bureau CPS",
+      "source_url": "https://www.census.gov/library/publications/2001/demo/p23-207.html"
+    },
+    {
+      "metric_id": "H03",
+      "category": "Historical curve to 50%",
+      "metric": "US adult Internet adoption (1993 browser to >50%)",
+      "value": "~7 years (14% in 1995 to 52% in 2000; 68% in 2005)",
+      "denominator": "US adults",
+      "reference_period": "1993–2005",
+      "publisher": "Pew Research Center",
+      "source_url": "https://www.pewresearch.org/internet/fact-sheet/internet-broadband/"
+    },
+    {
+      "metric_id": "H04",
+      "category": "Historical curve to 50%",
+      "metric": "US adult smartphone adoption (2007 iPhone to >50%)",
+      "value": "~6 years (35% in 2011 to 56% May 2013)",
+      "denominator": "US adults",
+      "reference_period": "2007–2013",
+      "publisher": "Pew Research Center",
+      "source_url": "https://www.pewresearch.org/internet/fact-sheet/mobile/"
+    },
+    {
+      "metric_id": "H05",
+      "category": "Historical curve to 50%",
+      "metric": "EU enterprise cloud adoption (2006 AWS to >50%)",
+      "value": "~19 years (17.8% in 2014 to 52.7% in 2025)",
+      "denominator": "EU enterprises (10+ employees)",
+      "reference_period": "2006–2025",
+      "publisher": "Eurostat (2025)",
+      "source_url": "https://ec.europa.eu/eurostat/statistics-explained/index.php?title=Cloud_computing_-_statistics_on_the_use_by_enterprises"
+    },
+    {
+      "metric_id": "C01",
+      "category": "Career longevity",
+      "metric": "US median employee tenure & avg jobs ages 18–58",
+      "value": "4.1 years median tenure / 12.9 jobs ages 18–58",
+      "denominator": "US wage and salary workers / NLSY79 cohort",
+      "reference_period": "Jan 2026 / NLSY79",
+      "publisher": "US Bureau of Labor Statistics",
+      "source_url": "https://www.bls.gov/news.release/tenure.nr0.htm"
+    },
+    {
+      "metric_id": "C02",
+      "category": "Mid-career compounding",
+      "metric": "Mean founder age of top 0.1% fastest-growing US startups",
+      "value": "45.0 years (41.9 all US startups)",
+      "denominator": "US Census + IRS employer startups",
+      "reference_period": "2020 (AER: Insights)",
+      "publisher": "Azoulay, Jones, Kim & Miranda (MIT / NBER #24489)",
+      "source_url": "https://www.nber.org/papers/w24489"
+    },
+    {
+      "metric_id": "C03",
+      "category": "Skill disruption",
+      "metric": "Core workforce skills expected to change 2025–2030",
+      "value": "39% of core skills / 59 in 100 workers need training",
+      "denominator": "Global surveyed employers",
+      "reference_period": "2025–2030",
+      "publisher": "World Economic Forum Future of Jobs 2025",
+      "source_url": "https://www.weforum.org/publications/the-future-of-jobs-report-2025/"
+    }
+  ]
+}

@@ -2,8 +2,8 @@
   "profile": "data-package",
   "name": "applied-ai-curriculum-benchmarks",
   "title": "Applied AI curriculum and workplace benchmarks (2027 edition)",
-  "version": "2026.12.26",
-  "created": "2026-12-26",
+  "version": "2027.01.01",
+  "created": "2027-01-01",
   "homepage": "https://takeaicourse.com/datasets",
   "licenses": [
     {
@@ -26,7 +26,8 @@
     "education",
     "tuition",
     "llm-routing",
-    "evaluation"
+    "evaluation",
+    "ai-adoption"
   ],
   "resources": [
     {
@@ -290,6 +291,134 @@
       "encoding": "utf-8",
       "bytes": 10440,
       "hash": "sha256:176e0b386cd3dc090e4ce63788433ddb36fcd6a275ba27464422b379496e975e"
+    },
+    {
+      "name": "global-ai-adoption-vs-early-timeline-2027-csv",
+      "profile": "tabular-data-resource",
+      "path": "data/global-ai-adoption-vs-early-timeline-2027.csv",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "bytes": 4380,
+      "hash": "sha256:21df50f7cb5ac7761a4635282e286d283c806ce159fce9238bd3d3ea55d1efd6",
+      "schema": {
+        "fields": [
+          {
+            "name": "metric_id",
+            "type": "string",
+            "description": "Stable benchmark row identifier (A01-A08, H01-H05, C01-C03)"
+          },
+          {
+            "name": "category",
+            "type": "string",
+            "description": "Benchmark category (global diffusion, historical curve, career longevity)"
+          },
+          {
+            "name": "metric",
+            "type": "string",
+            "description": "Exact measured indicator or adoption milestone"
+          },
+          {
+            "name": "value",
+            "type": "string",
+            "description": "Published primary-source figure"
+          },
+          {
+            "name": "denominator",
+            "type": "string",
+            "description": "Exact reference population or sample denominator"
+          },
+          {
+            "name": "reference_period",
+            "type": "string",
+            "description": "Survey or observation period"
+          },
+          {
+            "name": "publisher",
+            "type": "string",
+            "description": "Authoritative primary publisher or study authors"
+          },
+          {
+            "name": "source_url",
+            "type": "string",
+            "description": "Primary source URL"
+          }
+        ]
+      }
+    },
+    {
+      "name": "global-ai-adoption-vs-early-timeline-2027-json",
+      "profile": "data-resource",
+      "path": "data/global-ai-adoption-vs-early-timeline-2027.json",
+      "format": "json",
+      "mediatype": "application/json",
+      "encoding": "utf-8",
+      "bytes": 8325,
+      "hash": "sha256:81f100afc450dff2a1897260d47f7ca63339ece77179247d1b1e71cdcff45fcd"
+    },
+    {
+      "name": "ai-course-competitor-pricing-2027-csv",
+      "profile": "tabular-data-resource",
+      "path": "data/ai-course-competitor-pricing-2027.csv",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "bytes": 2578,
+      "hash": "sha256:5d8540524b57a04229447f0dfd0f9df4905b4961220b884cebfccb6d6c298511",
+      "schema": {
+        "fields": [
+          {
+            "name": "provider",
+            "type": "string",
+            "description": "Course provider, program, or plan name"
+          },
+          {
+            "name": "billing_model",
+            "type": "string",
+            "description": "Billing cadence and renewal structure"
+          },
+          {
+            "name": "year_one_usd",
+            "type": "string",
+            "description": "Published or illustrative first-year USD cost"
+          },
+          {
+            "name": "auto_renews",
+            "type": "boolean",
+            "description": "Whether billing automatically renews until canceled"
+          },
+          {
+            "name": "guided_hours",
+            "type": "string",
+            "description": "Published guided hours or format scope"
+          },
+          {
+            "name": "human_capstone_review",
+            "type": "boolean",
+            "description": "Whether a human reviewer grades a capstone project"
+          },
+          {
+            "name": "verification_type",
+            "type": "string",
+            "description": "Assessment and credential verification method"
+          },
+          {
+            "name": "best_fit_for",
+            "type": "string",
+            "description": "Primary learner profile best served by this option"
+          }
+        ]
+      }
+    },
+    {
+      "name": "ai-course-competitor-pricing-2027-json",
+      "profile": "data-resource",
+      "path": "data/ai-course-competitor-pricing-2027.json",
+      "format": "json",
+      "mediatype": "application/json",
+      "encoding": "utf-8",
+      "bytes": 6075,
+      "hash": "sha256:86d0b088132399718f34927517241d4f1a90d6a98375063dd62626f665cc9305"
     }
   ]
 }

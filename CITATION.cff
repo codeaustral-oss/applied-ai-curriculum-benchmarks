@@ -5,8 +5,10 @@ title: "TakeAICourse Applied AI Curriculum & Workplace LLM Routing Benchmarks (2
 authors:
   - name: "CodeAustral LLC"
   - name: "TakeAICourse"
-version: "2026.12.26"
-date-released: "2026-12-26"
+  - family-names: "Salazar"
+    given-names: "Gerardo"
+version: "2027.01.01"
+date-released: "2027-01-01"
 url: "https://takeaicourse.com/"
 repository-code: "https://github.com/codeaustral-oss/applied-ai-curriculum-benchmarks"
 license: CC-BY-4.0

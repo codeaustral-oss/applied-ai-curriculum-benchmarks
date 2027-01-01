@@ -1,0 +1,13 @@
+provider,billing_model,year_one_usd,auto_renews,guided_hours,human_capstone_review,verification_type,best_fit_for
+TakeAICourse (Single Payment),One-time payment (USD/EUR numeric parity),$190,false,150 hours (24 weeks),true,Layer 1 checks + rubric + human M-06 + SHA-256,Professionals wanting one complete 6-month applied AI portfolio
+TakeAICourse (Finite Installments),3x$69 / 6x$39 / 12x$22 Stripe Schedule (auto-stops),$207–$264 total,false,150 hours (24 weeks),true,Layer 1 checks + rubric + human M-06 + SHA-256,Monthly budget learners avoiding perpetual subscriptions
+DeepLearning.AI Pro,Subscription ($30/mo or $300/yr),$300/yr,true,Short-course library (1–4h each),false,Auto-graded notebooks & platform certificates,Developers sampling short framework tutorials
+Coursera Plus Annual,Annual subscription ($59/mo or $399/yr),$399/yr,true,Catalog library (varies by course),false,Auto-graded quizzes & peer review,Broad multi-subject academic browsing
+Google AI Essentials (via Coursera),Monthly subscription (~$49/mo),$49 (1 month typical),true,5–10 hours,false,Multiple-choice quizzes,Weekend non-technical introduction to basic prompting
+Codecademy Pro,Annual subscription (~$240/yr),$240/yr,true,Interactive coding tracks,false,In-browser syntax & unit checks,Beginners practicing Python syntax in browser
+Brilliant.org Annual,Annual subscription (~$240/yr),$240/yr,true,Bite-sized interactive puzzles,false,Interactive concept checks,Visual math and conceptual intuition drills
+Section AI Academy,Annual subscription ($492–$984/yr; Teams $750/seat),$492–$984/yr,true,Sprints & workshops,false,Proficiency assessments & certificates,Corporate L&D teams with larger training budgets
+Reforge Annual Membership,"Annual subscription ($1,995/yr; Teams $9,995/10 seats)","$1,995/yr",true,PM/growth artifact library + live tracks,false,Completion records,Senior product/growth leaders at funded tech firms
+Maven Live AI Cohorts,One-time cohort tuition (2–8 weeks),"$500–$4,200",false,10–40 hours live,true,Instructor feedback (varies by cohort),Learners with $2k+ budgets wanting live peer networking
+OpenAI & Claude Vendor Academies,Free vendor training,$0,false,2–15 hours per vendor track,false,Self-paced completion (siloed per vendor),Learning one vendor's specific product UI for free
+Udemy AI Marketplace / Personal Plan,Per-course ($11–$20 sale) or ~$13–$20/mo subscription,$15–$240/yr,true,Unstandardized (5–50h video dumps),false,Watch-time completion PDF (no grading),Self-directed buyers picking a single narrow video course

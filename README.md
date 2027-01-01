@@ -8,6 +8,7 @@ tags:
 - llm-routing
 - evaluation-rubrics
 - education-benchmarks
+- ai-adoption
 pretty_name: TakeAICourse Applied AI Curriculum & Workplace LLM Routing Benchmarks (2027 Edition)
 size_categories:
 - n<1K
@@ -15,11 +16,11 @@ size_categories:
 
 # Applied AI curriculum and workplace benchmarks
 
-**2027 edition · Released 2026-12-26 · Version 2026.12.26**
+**2027 edition · Updated 2027-01-01 · Version 2027.01.01**
 
-Use these open datasets to inspect the 24-week Applied AI workload, compare training costs and billing models, and decide which workplace AI tasks require deterministic checks or human review. [TakeAICourse](https://takeaicourse.com/) publishes these datasets and appears in the tuition benchmark. CodeAustral LLC (Delaware, USA) operates TakeAICourse as a private continuing-education program. Its non-accredited diploma and opt-in public project portfolio support SHA-256 verification. The credential carries no state or university accreditation.
+Use these five open datasets to inspect the 24-week Applied AI workload, compare training costs and billing models across 12 providers, inspect primary-source global AI adoption timelines, and decide which workplace AI tasks require deterministic checks or human review. [TakeAICourse](https://takeaicourse.com/) publishes these datasets and appears in the tuition benchmarks. CodeAustral LLC (Delaware, USA) operates TakeAICourse as a private continuing-education program led by [Gerardo Salazar](https://takeaicourse.com/authors/gerardo-salazar). Its non-accredited diploma and opt-in public project portfolio support SHA-256 verification. The credential carries no state or university accreditation.
 
-[Dataset catalog](https://takeaicourse.com/datasets) · [Curriculum](https://takeaicourse.com/curriculum) · [US program information](https://takeaicourse.com/us) · [Open first-week sample](https://takeaicourse.com/campus/sample/m-01)
+[Dataset catalog](https://takeaicourse.com/datasets) · [Curriculum](https://takeaicourse.com/curriculum) · [Documentation](https://takeaicourse.com/docs) · [Changelog](https://takeaicourse.com/changelog) · [US program information](https://takeaicourse.com/us) · [Open first-week sample](https://takeaicourse.com/campus/sample/m-01) · [Contact](https://takeaicourse.com/contact)
 
 Every CSV and JSON file in `data/` matches the live CC BY 4.0 downloads published at `https://takeaicourse.com/datasets/*.{csv,json}` row-for-row. [datapackage.json](datapackage.json) documents every CSV field definition, exact byte size, and SHA-256 digest.
 
@@ -27,7 +28,7 @@ Every CSV and JSON file in `data/` matches the live CC BY 4.0 downloads publishe
 
 [CSV](data/applied-ai-curriculum-2027.csv) · [JSON](data/applied-ai-curriculum-2027.json)
 
-24 weekly rows across six modules derived directly from the 2026-12-26 program curriculum (`150` total guided hours, `63` captioned English video lessons, `8,437` video seconds).
+24 weekly rows across six modules derived directly from the program curriculum (`150` total guided hours, `63` captioned English video lessons, `8,437` video seconds).
 
 | Module | Weeks | Workload (hours) | Videos | Video seconds | Min dwell | Pass score |
 |---|---|---:|---:|---:|---:|---:|
@@ -43,7 +44,7 @@ Every CSV and JSON file in `data/` matches the live CC BY 4.0 downloads publishe
 
 [CSV](data/ai-training-tuition-benchmark-2027.csv) · [JSON](data/ai-training-tuition-benchmark-2027.json)
 
-**Snapshot date: 2026-12-26.** Eight rows comparing tuition, billing cadence, access windows, verification methods, and US employer reimbursement context. Prices may vary by region or promotion; university and bootcamp bands are illustrative category estimates. Under [IRS Publication 15-B](https://www.irs.gov/publications/p15b) Section 127, the federal tax-free educational assistance exclusion is **$5,250 for tax year 2026**, increasing to **$5,400 for taxable years beginning in 2027** under IRS Revenue Procedure 2026-35 (IRB 2026-48). Confirm eligibility with your employer's plan administrator.
+**Snapshot date: 2026-12-26.** Eight rows comparing tuition, billing cadence, access windows, verification methods, and US employer reimbursement context. Prices may vary by region or promotion; university and bootcamp bands are illustrative category estimates. Under [IRS Publication 15-B](https://www.irs.gov/publications/p15b) Section 127, the federal tax-free educational assistance exclusion is **$5,250 for tax year 2026**, increasing to **$5,400 for taxable years beginning in 2027** under [IRS Revenue Procedure 2026-35](https://www.irs.gov/pub/irs-drop/rp-26-35.pdf) (IRB 2026-48). Confirm eligibility with your employer's plan administrator.
 
 | Program or category | Billing model | USD reference | Access window | Primary source |
 |---|---|---|---|---|
@@ -69,6 +70,18 @@ Sixteen concrete workplace tasks (`T01`–`T16`) spanning all six modules (`M-01
 | `LLM` | 6 | 5 | `T03` Contract clause extraction from executed PDFs (`M-02`, `W05`) |
 | **Total** | **16** | **14** | |
 
+## Global AI adoption & historical tech timeline (`global-ai-adoption-vs-early-timeline-2027`)
+
+[CSV](data/global-ai-adoption-vs-early-timeline-2027.csv) · [JSON](data/global-ai-adoption-vs-early-timeline-2027.json)
+
+Sixteen primary-source benchmarks (`A01`–`A08`, `H01`–`H05`, `C01`–`C03`) tracking global connectivity, working-age generative AI diffusion, US chatbot adoption, enterprise pilot ROI gaps, historical 50%-adoption technology S-curves, and US career longevity. Used directly by TakeAICourse's interactive [How Early Are You? calculator](https://takeaicourse.com/early).
+
+## AI course competitor pricing & billing matrix (`ai-course-competitor-pricing-2027`)
+
+[CSV](data/ai-course-competitor-pricing-2027.csv) · [JSON](data/ai-course-competitor-pricing-2027.json)
+
+Twelve AI learning paths comparing first-year USD pricing, auto-renewal behavior, guided hours, mandatory human capstone review, and credential verification methods. Pairs directly with the [2027 AI Course Fees Guide](https://takeaicourse.com/answers/artificial-intelligence-course-fees-2027) and [program comparisons](https://takeaicourse.com/compare).
+
 ## Validate locally
 
 Run from the repository root with Python 3.9 or later (standard library only, no network access required):
@@ -77,14 +90,14 @@ Run from the repository root with Python 3.9 or later (standard library only, no
 python3 tests/validate_datasets.py
 ```
 
-The validator checks release totals, CSV and JSON parity, Frictionless Data Package schemas and SHA-256 digests, CFF metadata, dataset card frontmatter, and integrity rules. Optionally set `TAKEAICOURSE_CURRICULUM_JSON` to cross-check every weekly row against a local `curriculum.json` source file.
+The validator checks release totals, CSV and JSON parity across all 5 datasets (76 total records), Frictionless Data Package schemas and SHA-256 digests, CFF metadata, dataset card frontmatter, and integrity rules. Optionally set `TAKEAICOURSE_CURRICULUM_JSON` to cross-check every weekly row against a local `curriculum.json` source file.
 
 ## Cite and reuse
 
 ```text
-CodeAustral LLC and TakeAICourse (2026-12-26).
+CodeAustral LLC and TakeAICourse (2027-01-01).
 TakeAICourse Applied AI Curriculum & Workplace LLM Routing Benchmarks (2027 Edition).
-Version 2026.12.26. https://takeaicourse.com/datasets
+Version 2027.01.01. https://takeaicourse.com/datasets
 ```
 
 See [CITATION.cff](CITATION.cff) and [LICENSE](LICENSE). Datasets and documentation are licensed under **CC BY 4.0**; verification scripts under `tests/` use the **MIT License**.
